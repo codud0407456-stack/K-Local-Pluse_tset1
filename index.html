@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Local Pulse | Hyper-Local Trend Aggregator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="logo-container">
+        <div class="logo-symbol" id="taegeukLogo"></div>
+        <h1 class="logo-text">K-Local<span>Pulse</span></h1>
+      </div>
+    </div>
+    
+    <div class="header-controls">
+      <button id="btnCitySelector" class="btn-city-header" aria-label="Select City">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span id="currentCityLabel">Seoul</span>
+      </button>
+
+      <div class="nav-controls">
+        <button class="btn-gps" id="btnGpsToggle" aria-label="Toggle GPS Simulation">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <span id="gpsText">GPS Off</span>
+        </button>
+        <div class="language-selector">
+          <select class="select-lang" id="langSelect" aria-label="Select Language">
+            <option value="en">English (EN)</option>
+            <option value="vi">Tiếng Việt (VN)</option>
+            <option value="ja">日本語 (JP)</option>
+            <option value="zh">简体中文 (ZH)</option>
+            <option value="es">Español (ES)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="search-container">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search events..." aria-label="Search events">
+    </div>
+  </header>
+
+  <!-- Visitor Credentials Bar -->
+  <div class="credentials-bar">
+    <div class="cred-title"><i class="fa-solid fa-id-card"></i> <span id="lblCredentialsTitle">Visitor Credentials</span></div>
+    <div class="cred-toggles">
+      <label class="cred-toggle">
+        <input type="checkbox" id="chkPassport">
+        <span class="cred-badge"><i class="fa-solid fa-passport"></i> <span id="lblHasPassport">Has Passport</span></span>
+      </label>
+      <label class="cred-toggle">
+        <input type="checkbox" id="chkKPhone">
+        <span class="cred-badge"><i class="fa-solid fa-mobile-screen"></i> <span id="lblHasKPhone">Korean Phone No.</span></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main>
+    <!-- City & Navigation Modals will go outside main to be full screen overlays -->
+    <!-- Status Section -->
+    <section class="status-section" aria-label="Location Status">
+      <div class="region-pills" id="regionPillsContainer">
+        <!-- JS populated based on selected city -->
+      </div>
+      <div class="current-gps-status" id="gpsStatusDisplay">
+        <i class="fa-solid fa-location-dot"></i>
+        <span id="gpsCoordsText">Default: Seoul Center</span>
+      </div>
+    </section>
+
+    <!-- Category Selector & Filters -->
+    <section class="category-bar" aria-label="Filters and Sorting">
+      <div class="category-tabs" id="categoryTabsContainer">
+        <!-- JS populated -->
+      </div>
+      <div class="filter-controls">
+        <div class="tips-toggle-container" id="noKPhoneToggleContainer">
+          <span class="tips-toggle-label" id="lblNoKPhoneOnly">[Check] No K-Phone Needed</span>
+          <label class="switch" for="noKPhoneToggleInput">
+            <input type="checkbox" id="noKPhoneToggleInput">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="sort-selector">
+          <select id="sortSelect" aria-label="Sort Events">
+            <option value="popular">🔥 Trending</option>
+            <option value="imminent">⏰ Closing Soon</option>
+            <option value="distance">📍 Near Me</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Event Grid -->
+    <section class="events-grid" id="eventsGrid" aria-label="Korean Local Events Grid">
+      <!-- JS populated -->
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button class="btn-footer-link" id="btnB2bOpen">
+      <i class="fa-solid fa-briefcase"></i> Business / B2B Partner Portal
+    </button>
+  </footer>
+
+  <!-- Detailed Modal Sheet -->
+  <div class="modal-overlay" id="detailModalOverlay">
+    <div class="modal-container" id="detailModalContainer">
+      <button class="btn-modal-close" id="btnModalClose" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="modal-header-hero" id="modalHero">
+        <div class="modal-category" id="modalCategory">Popup Store</div>
+        <h2 class="modal-title" id="modalTitle">Title</h2>
+        <div class="modal-title-ko" id="modalTitleKo">타이틀</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-section">
+          <div class="detail-section-title"><i class="fa-solid fa-language"></i> <span id="lblTranslationTitle">Information & Translation</span></div>
+          <div class="translated-info-box">
+            <div class="translation-toggle-bar">
+              <button class="btn-trans-toggle active" id="btnToggleKoView">Show Korean Original</button>
+            </div>
+            <p class="desc-content" id="modalDescription">Desc...</p>
+            <p class="desc-original" id="modalDescriptionKo">한국어...</p>
+          </div>
+        </div>
+
+        <div class="modal-meta-grid">
+          <div class="modal-meta-card">
+            <span class="modal-meta-card-title" id="lblModalDateTitle">Date / Duration</span>
+            <span class="modal-meta-card-val" id="modalDates">...</span>
+          </div>
+          <div class="modal-meta-card">
+            <span class="modal-meta-card-title" id="lblModalLocTitle">Exact Address</span>
+            <span class="modal-meta-card-val" id="modalLocation">...</span>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title"><i class="fa-solid fa-heart-circle-check"></i> <span id="lblTipsTitle">Foreign Tourist Key Tips</span></div>
+          <div class="modal-tips-list" id="modalTipsList">
+            <!-- JS populated dynamic tags based on flags -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn-modal-action btn-reserve-cta" id="btnReserveCTA" href="#" target="_blank" style="display: none;">
+          <i class="fa-solid fa-calendar-check"></i> <span id="lblReserveCTA">Book Advance Reservation</span>
+        </a>
+        <button class="btn-modal-action btn-waitlist-cta" id="btnWaitlistCTA">
+          <i class="fa-solid fa-ticket"></i> <span id="lblWaitlistCTA">Join In-App Waitlist</span>
+        </button>
+        <button class="btn-modal-action btn-fintech-cta" id="btnFintechCTA">
+          <i class="fa-brands fa-alipay"></i> <i class="fa-brands fa-cc-visa"></i> <span id="lblFintechCTA">Fintech Pass Registration</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- City Selector Modal Sheet -->
+  <div class="modal-overlay" id="cityModalOverlay">
+    <div class="modal-container">
+      <div class="modal-header-hero" style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); padding: 1.5rem;">
+        <button class="btn-modal-close" id="btnCityModalClose" aria-label="Close modal" style="top: 1rem; right: 1rem;"><i class="fa-solid fa-xmark"></i></button>
+        <h2 class="modal-title"><i class="fa-solid fa-map-location-dot"></i> Select Region</h2>
+      </div>
+      <div class="modal-body">
+        <div class="city-grid" id="cityGridContainer">
+          <!-- JS populated cities -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Micro-Navigation Modal Sheet -->
+  <div class="modal-overlay" id="navModalOverlay">
+    <div class="modal-container">
+      <div class="modal-header-hero" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); padding: 1.5rem;">
+        <button class="btn-modal-close" id="btnNavModalClose" aria-label="Close modal" style="top: 1rem; right: 1rem;"><i class="fa-solid fa-xmark"></i></button>
+        <h2 class="modal-title"><i class="fa-solid fa-diamond-turn-right"></i> <span id="navRouteTitle">Micro-Navigation</span></h2>
+      </div>
+      <div class="modal-body" style="gap: 1rem;">
+        <div class="route-summary">
+          <div class="summary-block">
+            <span class="summary-label" id="lblTravelTime">Travel Time</span>
+            <span class="summary-val time" id="valTravelTime">--</span>
+          </div>
+          <div class="summary-block">
+            <span class="summary-label" id="lblDistance">Nearest Subway</span>
+            <span class="summary-val distance" id="valDistance">--</span>
+          </div>
+        </div>
+
+        <div class="cluster-map-container" id="clusterMapContainer">
+          <svg class="cluster-map-svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <rect width="40" height="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00bfff" />
+                <stop offset="100%" stop-color="#ff3860" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#gridPattern)" />
+            <g id="mapElementsGroup"></g>
+          </svg>
+        </div>
+
+        <div class="external-maps-actions" style="margin-top: 1rem;">
+          <a href="#" target="_blank" class="btn-external-map btn-google" id="linkGoogleMap">
+            <i class="fa-solid fa-map"></i>
+            <span id="lblGoogleMap">Open Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- B2B Portal Drawer -->
+  <div class="b2b-drawer" id="b2bDrawer">
+    <div class="b2b-drawer-header">
+      <h3><i class="fa-solid fa-briefcase"></i> B2B Operator Portal</h3>
+      <button class="btn-nav-close" id="btnB2bClose"><i class="fa-solid fa-chevron-down"></i></button>
+    </div>
+    <div class="b2b-drawer-body">
+      <p class="b2b-desc">Quick Event Registration Form for Local Brand Managers (Flash Popups)</p>
+      <form id="b2bForm" class="b2b-form">
+        <input type="text" id="b2bTitle" placeholder="Event Title (e.g. New Seoul Popup)" required>
+        <select id="b2bCategory" required>
+          <option value="popup">Popup Store</option>
+          <option value="idol_cafe">Idol Cafe</option>
+          <option value="beauty">K-Beauty</option>
+          <option value="exhibition">Exhibition</option>
+        </select>
+        <label><input type="checkbox" id="b2bReqKPhone"> Requires Korean Phone No. (CatchTable)</label>
+        <label><input type="checkbox" id="b2bTaxFree"> Passport Tax-Free Support</label>
+        <button type="submit" class="btn-b2b-submit">Post Flash Popup</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 K-Local Pulse. Developed to bridge cultures in South Korea.</p>
+  </footer>
+
+  <script src="events-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
